@@ -55,9 +55,9 @@ self.addEventListener('fetch', (event) => {
 
           return response;
         }).catch(() => {
-          // If both cache and network fail, show offline page for navigation requests
+          // If both cache and network fail, serve index.html for navigation requests (SPA routing)
           if (event.request.destination === 'document') {
-            return caches.match('/');
+            return caches.match('/index.html').then(response => response || caches.match('/'));
           }
         });
       }
