@@ -11,19 +11,18 @@ const TopNavBar = ({ onNotificationClick, onMenuClick }: TopNavBarProps) => {
   return (
     <div className="sticky top-0 z-50 bg-card border-b border-border shadow-sm">
       <div className="flex items-center justify-between px-4 py-3 max-w-md mx-auto">
-        {/* Logo */}
-        <div className="flex items-center">
+        {/* Logo and App Name */}
+        <div className="flex items-center gap-2">
           <img 
             src="https://i.postimg.cc/FH2r1Q8D/bobdo-removebg-preview.png" 
             alt="BOBDO Logo" 
             className="w-8 h-8 object-contain"
           />
-        </div>
-        
-        {/* App Name */}
-        <div className="flex-1 text-center">
           <h1 className="text-lg font-bold text-primary font-bengali">BOBDO</h1>
         </div>
+        
+        {/* Spacer */}
+        <div className="flex-1"></div>
         
         {/* Actions */}
         <div className="flex items-center gap-2">

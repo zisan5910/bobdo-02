@@ -10,56 +10,64 @@ const Hospitals = () => {
       type: "সরকারি মেডিকেল কলেজ হাসপাতাল",
       phone: "051-68312",
       emergency: "051-68313",
-      address: "শেরপুর রোড, বগুড়া"
+      address: "শেরপুর রোড, বগুড়া",
+      coordinates: "24.8465,89.3668"
     },
     {
       name: "বগুড়া জেলা সদর হাসপাতাল",
       type: "সরকারি জেনারেল হাসপাতাল",
       phone: "051-65567",
       emergency: "051-65568",
-      address: "সাতমাথা, বগুড়া"
+      address: "সাতমাথা, বগুড়া",
+      coordinates: "24.8607,89.3732"
     },
     {
       name: "আল-হেলাল স্পেশালাইজড হাসপাতাল",
       type: "বেসরকারি স্পেশালাইজড",
       phone: "051-61234",
       emergency: "051-61235",
-      address: "চামড়া ব্যাংক মোড়, বগুড়া"
+      address: "চামড়া ব্যাংক মোড়, বগুড়া",
+      coordinates: "24.8518,89.3700"
     },
     {
       name: "ইবনে সিনা ডায়াগনস্টিক সেন্টার",
       type: "ডায়াগনস্টিক সেন্টার",
       phone: "051-67890",
       emergency: "051-67891",
-      address: "রেল স্টেশন রোড, বগুড়া"
+      address: "রেল স্টেশন রোড, বগুড়া",
+      coordinates: "24.8486,89.3650"
     },
     {
       name: "ল্যাবএইড হাসপাতাল বগুড়া",
       type: "বেসরকারি হাসপাতাল",
       phone: "051-62345",
       emergency: "051-62346",
-      address: "তিলপাড়া মোড়, বগুড়া"
+      address: "তিলপাড়া মোড়, বগুড়া",
+      coordinates: "24.8520,89.3620"
     },
     {
       name: "কমিউনিটি হাসপাতাল বগুড়া",
       type: "বেসরকারি জেনারেল",
       phone: "051-68901",
       emergency: "051-68902",
-      address: "শেরপুর রোড, বগুড়া"
+      address: "শেরপুর রোড, বগুড়া",
+      coordinates: "24.8470,89.3675"
     },
     {
       name: "বগুড়া ডায়াবেটিক হাসপাতাল",
       type: "বিশেষায়িত হাসপাতাল",
       phone: "051-63456",
       emergency: "051-63457",
-      address: "বন্দর রোড, বগুড়া"
+      address: "বন্দর রোড, বগুড়া",
+      coordinates: "24.8445,89.3715"
     },
     {
       name: "মডার্ন হাসপাতাল",
       type: "বেসরকারি হাসপাতাল",
       phone: "051-64567",
       emergency: "051-64568",
-      address: "কালিতলা, বগুড়া"
+      address: "কালিতলা, বগুড়া",
+      coordinates: "24.8580,89.3650"
     }
   ];
 
@@ -67,9 +75,9 @@ const Hospitals = () => {
     window.location.href = `tel:${number}`;
   };
 
-  const openMap = (address: string) => {
-    const query = encodeURIComponent(`${address}, Bogura, Bangladesh`);
-    window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, "_blank");
+  const openMap = (coordinates: string, name: string) => {
+    const [lat, lng] = coordinates.split(',');
+    window.open(`https://www.google.com/maps/search/?api=1&query=${lat},${lng}&query_place_id=${encodeURIComponent(name)}`, "_blank");
   };
 
   return (
@@ -123,7 +131,7 @@ const Hospitals = () => {
                   সাধারণ কল
                 </Button>
                 <Button
-                  onClick={() => openMap(hospital.address)}
+                  onClick={() => openMap(hospital.coordinates, hospital.name)}
                   variant="outline"
                   className="border-success text-success hover:bg-success/10"
                   size="sm"
